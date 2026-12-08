@@ -1,0 +1,24 @@
+cloudinhouse.fr {
+	encode zstd gzip
+
+	@backend path /api/* /auth/*
+	reverse_proxy @backend 127.0.0.1:8000
+
+	handle /login {
+		root * /srv/cloud-in-house/frontend
+		rewrite * /login.html
+		file_server
+	}
+
+	handle /console {
+		root * /srv/cloud-in-house/frontend
+		rewrite * /console.html
+		file_server
+	}
+
+	handle {
+		root * /srv/cloud-in-house/frontend
+		try_files {path} {path}/ /index.html
+		file_server
+	}
+}

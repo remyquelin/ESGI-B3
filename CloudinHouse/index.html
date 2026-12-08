@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <title>Cloud In House — Votre cloud privé, hébergé par notre équipe</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Cloud In House, accueil"><span class="brand-mark">☁</span> Cloud In House</a>
+    <nav class="site-nav" aria-label="Navigation">
+      <a href="#offres">Offres</a><a href="#fonctionnement">Fonctionnement</a>
+      <a class="button button-primary" href="console.html">Accéder à la console</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">NOTRE INFRASTRUCTURE, VOTRE CLOUD</p>
+        <h1>La puissance du cloud privé.<br><span>Hébergé par nous.</span></h1>
+        <p class="lead">Déployez et gérez vos machines virtuelles sur nos serveurs Proxmox. Nous hébergeons l'infrastructure ; vous gérez vos instances.</p>
+        <div class="button-row"><a class="button button-primary" href="#offres">Voir les offres <span aria-hidden="true">↓</span></a></div>
+        <p class="fine-print"><span class="live-dot"></span> Hébergé sur nos serveurs Proxmox</p>
+      </div>
+      <div class="hero-card" aria-label="Aperçu de la console">
+        <div class="hero-card-top"><span class="window-dots">● ● ●</span><span>cloudinhouse.fr / console</span><span class="live-dot"></span></div>
+        <div class="mini-instance"><span class="os-icon">U</span><span><strong>serveur-web</strong><small>Ubuntu 24.04 · 2 vCPU · 4 Go</small></span><span class="status"><i class="dot"></i> En ligne</span></div>
+        <div class="mini-metrics"><div><small>CPU réservé</small><strong>4 <small>vCPU</small></strong><div class="meter"><i style="width:38%"></i></div></div><div><small>Mémoire</small><strong>4 <small>Go</small></strong><div class="meter green"><i style="width:25%"></i></div></div></div>
+        <div class="hero-card-foot"><span>Nos hôtes Proxmox</span><span>● Sauvegardes Airback</span></div>
+      </div>
+    </section>
+
+    <section class="trust-strip" id="fonctionnement">
+      <div><span class="trust-icon">⌂</span><span><strong>Hébergé par notre équipe</strong><small>Sur nos serveurs Proxmox</small></span></div>
+      <div><span class="trust-icon">◈</span><span><strong>Plusieurs hôtes Proxmox</strong><small>Une infrastructure partagée</small></span></div>
+      <div><span class="trust-icon">⛨</span><span><strong>Sauvegardes intégrées</strong><small>Protection Airback</small></span></div>
+    </section>
+
+    <section class="offers section-wrap" id="offres">
+      <div class="section-heading"><div><p class="eyebrow">DES OFFRES À TAILLE HUMAINE</p><h2>La bonne capacité pour vos projets</h2></div><p>Des profils raisonnables, adaptés à une infrastructure que nous hébergeons et opérons à deux.</p></div>
+      <div class="offer-grid">
+        <article class="offer-card"><span class="offer-tag">Pour commencer</span><h3>Essentiel</h3><p class="offer-summary">Services légers et environnements de test.</p><div class="offer-price">1 <small>vCPU</small> <span>·</span> 2 <small>Go RAM</small></div><ul><li>20 Go de stockage</li><li>Ubuntu 24.04, Debian 12</li><li>Sauvegarde planifiée</li></ul><a class="button button-quiet" href="login.html?plan=essential">Choisir Essentiel</a></article>
+        <article class="offer-card featured"><span class="offer-tag">Le plus choisi</span><h3>Confort</h3><p class="offer-summary">Applications et petits services de production.</p><div class="offer-price">2 <small>vCPU</small> <span>·</span> 4 <small>Go RAM</small></div><ul><li>50 Go de stockage</li><li>Ubuntu, Debian, Alpine</li><li>Sauvegarde Airback incluse</li></ul><a class="button button-primary" href="login.html?plan=comfort">Choisir Confort</a></article>
+        <article class="offer-card"><span class="offer-tag">Pour vos usages avancés</span><h3>Performance</h3><p class="offer-summary">Charges soutenues et environnements multiples.</p><div class="offer-price">4 <small>vCPU</small> <span>·</span> 8 <small>Go RAM</small></div><ul><li>100 Go de stockage</li><li>Images Linux disponibles</li><li>Rétention de sauvegarde étendue</li></ul><a class="button button-quiet" href="login.html?plan=performance">Choisir Performance</a></article>
+      </div>
+      <p class="offer-note">Capacités indicatives, jusqu'à 8 Go de mémoire par instance. La disponibilité dépend de la capacité de nos hôtes.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">☁</span> Cloud In House</a><span>Hébergé par Guillaume Delcourt et Rémy Quelin.</span><span>© Cloud In House</span></footer>
+</body>
+</html>

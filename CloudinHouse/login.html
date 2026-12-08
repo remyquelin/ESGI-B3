@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <title>Connexion — Cloud In House</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="login.js" defer></script>
+</head>
+<body class="auth-page">
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">☁</span> Cloud In House</a><a class="back-link" href="index.html">← Retour à l'accueil</a></header>
+  <main class="auth-main">
+    <section class="auth-card">
+      <div class="auth-brand"><span class="brand-mark">☁</span></div>
+      <p class="eyebrow">VOTRE ESPACE PRIVÉ</p><h1>Bon retour.</h1><p class="muted">Connectez-vous pour accéder à votre console cloud.</p>
+      <form id="login-form">
+        <label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" placeholder="vous@exemple.fr" required>
+        <label for="password">Mot de passe</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+        <p class="form-error" id="login-error" role="alert"></p>
+        <button class="button button-primary button-full" type="submit">Se connecter <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="divider"><span>ou continuer avec</span></div>
+      <button class="button button-sso button-full" id="sso-button" type="button"><span class="sso-icon">◈</span> Connexion SSO (OIDC / SAML)</button>
+      <p class="auth-foot">L'accès est sécurisé par le fournisseur d'identité de votre organisation.</p>
+      <p class="auth-foot">Nouvel utilisateur ? <a class="auth-link" href="/auth/registration/start">Créer un compte</a></p>
+    </section>
+    <p class="auth-caption"><span class="live-dot"></span> Votre cloud privé, sous votre contrôle.</p>
+  </main>
+</body>
+</html>

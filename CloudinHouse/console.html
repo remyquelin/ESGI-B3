@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <title>Console — Cloud In House</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="console-page">
+  <div class="console-layout">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">☁</span><span class="brand-name">Cloud In House</span></a>
+      <p class="nav-label">ESPACE CLOUD</p>
+      <nav class="console-nav" aria-label="Navigation principale">
+        <a class="nav-link active" href="#instances" data-page="instances"><span>▦</span><b>Instances</b></a>
+        <a class="nav-link" href="#ressources" data-page="ressources"><span>◉</span><b>Ressources</b></a>
+        <a class="nav-link" href="#activite" data-page="activite"><span>◷</span><b>Activité</b></a>
+        <a class="nav-link" href="#parametres" data-page="parametres"><span>⚙</span><b>Paramètres</b></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status"><i class="dot"></i> Infrastructure opérationnelle</span><small>Cloud In House · Région locale</small></div>
+    </aside>
+    <main class="console-main">
+      <header class="console-topbar"><div class="breadcrumb">Console <span>/</span> <b id="breadcrumb">Instances</b></div><div class="user-menu"><span id="user-name">Mon espace</span><span class="avatar" id="user-avatar">M</span><button class="text-button" id="logout" type="button">Déconnexion</button></div></header>
+      <section class="page-view active" data-view="instances">
+        <div class="page-heading"><div><h1>Vos instances</h1><p>Créez et gérez vos machines depuis un seul endroit.</p></div><button class="button button-primary" id="create-open" type="button">＋ Créer une instance</button></div>
+        <div class="stat-grid"><article class="stat-card"><span>Instances actives</span><strong id="active-count">—</strong></article><article class="stat-card"><span>CPU alloué</span><strong id="cpu-total">—</strong></article><article class="stat-card"><span>Mémoire utilisée</span><strong id="memory-total">—</strong></article></div>
+        <section class="panel"><div class="panel-heading"><h2>Toutes les instances</h2><span id="instance-count">Chargement…</span></div><div id="instance-list" class="instance-list"><p class="empty-state">Chargement des instances…</p></div></section>
+        <p class="api-error" id="instances-error" role="status"></p>
+      </section>
+      <section class="page-view" data-view="ressources">
+        <div class="page-heading"><div><h1>Ressources</h1><p>Suivez les quotas de votre espace et la capacité disponible.</p></div></div>
+        <div class="stat-grid"><article class="stat-card"><span>Instances</span><strong id="resource-vms">—</strong></article><article class="stat-card"><span>CPU réservé</span><strong id="resource-cpu">—</strong></article><article class="stat-card"><span>Mémoire réservée</span><strong id="resource-ram">—</strong></article></div>
+        <section class="panel"><div class="panel-heading"><h2>Quotas alloués</h2><span>Mis à jour depuis l'infrastructure</span></div><div class="resource-list" id="resource-list"><p class="empty-state">Chargement des quotas…</p></div></section>
+        <p class="api-error" id="resources-error" role="status"></p>
+      </section>
+      <section class="page-view" data-view="activite">
+        <div class="page-heading"><div><h1>Activité</h1><p>Un historique des actions réalisées dans votre espace.</p></div></div>
+        <section class="panel"><div class="panel-heading"><h2>Historique récent</h2><span id="activity-count">—</span></div><div class="activity-list" id="activity-list"><p class="empty-state">Chargement de l'activité…</p></div></section>
+        <p class="api-error" id="activity-error" role="status"></p>
+      </section>
+      <section class="page-view" data-view="parametres">
+        <div class="page-heading"><div><h1>Paramètres</h1><p>Profil, notifications, authentification et sauvegardes.</p></div></div>
+        <section class="panel"><div class="panel-heading"><h2>Profil et préférences</h2><span>Préférences de l'espace</span></div>
+          <form id="settings-form" class="settings-form">
+            <label for="workspace-name">Nom affiché</label><input id="workspace-name" name="displayName" maxlength="60" required>
+            <label for="workspace-email">Adresse e-mail</label><input id="workspace-email" name="email" type="email" autocomplete="email" readonly>
+            <label class="check-row"><input id="notifications" name="notifications" type="checkbox"> Recevoir les notifications de service</label>
+            <button class="button button-primary" type="submit">Enregistrer les préférences</button><p class="form-message" id="settings-message" role="status"></p>
+          </form>
+        </section>
+        <section class="panel settings-panel"><div class="panel-heading"><h2>Sécurité et intégrations</h2><span>Gérées par l'organisation</span></div><div class="integration-grid"><article><span class="integration-icon">◈</span><div><strong>Authentification SSO</strong><small id="sso-status">État indisponible</small></div><span class="badge">OIDC</span></article><article><span class="integration-icon green-icon">⛨</span><div><strong>Sauvegardes Airback</strong><small id="airback-status">État indisponible</small></div><button class="text-button" id="airback-refresh" type="button">Actualiser</button></article></div></section>
+        <p class="api-error" id="settings-error" role="status"></p>
+      </section>
+    </main>
+  </div>
+  <dialog class="modal" id="create-dialog" aria-labelledby="create-title">
+    <form id="create-form" method="dialog">
+      <div class="modal-heading"><div><h2 id="create-title">Nouvelle instance</h2><p>Choisissez une image et un profil de ressources.</p></div><button class="icon-button" id="create-close" type="button" aria-label="Fermer">×</button></div>
+      <label for="instance-name">Nom de l'instance</label><input id="instance-name" name="name" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9-]*" placeholder="ex. mon-serveur" required>
+      <label for="instance-os">Système d'exploitation</label><select id="instance-os" name="image" required><option value="ubuntu-24.04">Ubuntu 24.04</option><option value="debian-12">Debian 12</option><option value="alpine-3.20">Alpine Linux 3.20</option></select>
+      <label for="instance-plan">Offre</label><select id="instance-plan" name="plan" required><option value="essential">Essentiel · 1 vCPU · 2 Go · 20 Go</option><option value="comfort">Confort · 2 vCPU · 4 Go · 50 Go</option><option value="performance">Performance · 4 vCPU · 8 Go · 100 Go</option></select>
+      <p class="form-error" id="create-error" role="alert"></p><div class="modal-actions"><button class="button button-quiet" id="create-cancel" type="button">Annuler</button><button class="button button-primary" type="submit">Demander la création</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
